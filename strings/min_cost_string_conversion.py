@@ -33,6 +33,11 @@ def compute_transform_tables(
 
     >>> compute_transform_tables("", "", 1, 2, 3, 3)
     ([[0]], [['0']])
+    
+    >>> compute_transform_tables("abc", "", 1, 2, 3, 3)[0][3][0]
+    9
+    >>> compute_transform_tables("", "xyz", 1, 2, 3, 3)[0][0][3]
+    9
     """
     source_seq = list(source_string)
     destination_seq = list(destination_string)
@@ -99,6 +104,11 @@ def assemble_transformation(ops: list[list[str]], i: int, j: int) -> list[str]:
     >>> y2 = len(ops2[0]) - 1
     >>> assemble_transformation(ops2, x2, y2)
     ['C1', 'I2', 'R23']
+
+    >>> ops3 = [['0', 'Ix'], ['Dy', 'Rxz']]
+    >>> x3, y3 = len(ops3) - 1, len(ops3[0]) - 1
+    >>> assemble_transformation(ops3, x3, y3)
+    ['Rxz']
     """
     if i == 0 and j == 0:
         return []
